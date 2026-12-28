@@ -17,7 +17,10 @@ export const services: Service[] = [
       { label: "Amount", value: "Rs. 50,000 to Rs. 3 million" },
       { label: "Term", value: "6 to 60 months" },
     ],
-    link: { label: "Ask about personal loans", href: "#contact" },
+    chatPrompt: {
+      label: "Ask about personal loans",
+      message: "I would like to know more about personal loans.",
+    },
   },
   {
     id: "vehicle-leasing",
@@ -29,7 +32,10 @@ export const services: Service[] = [
       { label: "Finance", value: "Up to 70% of the vehicle value" },
       { label: "Term", value: "12 to 60 months" },
     ],
-    link: { label: "Ask about vehicle leasing", href: "#contact" },
+    chatPrompt: {
+      label: "Ask about vehicle leasing",
+      message: "I would like to know more about vehicle leasing.",
+    },
   },
   {
     id: "fixed-deposits",
@@ -41,7 +47,10 @@ export const services: Service[] = [
       { label: "Minimum", value: "Rs. 25,000" },
       { label: "Interest paid", value: "Monthly or at maturity" },
     ],
-    link: { label: "Ask about fixed deposits", href: "#contact" },
+    chatPrompt: {
+      label: "Ask about fixed deposits",
+      message: "I would like to know more about fixed deposits.",
+    },
   },
   {
     id: "gold-loans",
@@ -53,6 +62,9 @@ export const services: Service[] = [
       { label: "Decision", value: "During your branch visit" },
       { label: "Term", value: "1 to 12 months" },
     ],
-    link: { label: "Ask about gold loans", href: "#contact" },
+    chatPrompt: {
+      label: "Ask about gold loans",
+      message: "I would like to know more about gold loans.",
+    },
   },
 ];

@@ -25,6 +25,7 @@ const iconPaths: Record<IconName, string[]> = {
   ],
   menu: ["M4 7h16M4 12h16M4 17h16"],
   close: ["M6 6l12 12M18 6L6 18"],
+  send: ["M4 11.5L20 4l-5.5 16-3.5-6.5z", "M11 13.5L20 4"],
 };
 
 interface IconProps {

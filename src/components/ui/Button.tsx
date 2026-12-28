@@ -13,8 +13,10 @@ const variantStyles = {
     "border-primary-foreground text-primary-foreground hover:bg-primary-foreground hover:text-primary focus-visible:outline-primary-foreground",
 } as const;
 
+export type ButtonVariant = keyof typeof variantStyles;
+
 interface VariantProps {
-  variant?: keyof typeof variantStyles;
+  variant?: ButtonVariant;
 }
 
 export function Button({

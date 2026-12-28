@@ -15,7 +15,10 @@ export const site: SiteConfig = {
     { label: "Branches", href: "#branches" },
     { label: "Contact", href: "#contact" },
   ],
-  cta: { label: "Talk to an adviser", href: "#contact" },
+  cta: {
+    label: "Talk to an adviser",
+    message: "I would like to talk to an adviser.",
+  },
   hotline,
   openingHours,
   contactDetails: [

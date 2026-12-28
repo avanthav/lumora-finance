@@ -2,13 +2,13 @@
 
 import { useId, useRef, useState } from "react";
 import type { FocusEvent, KeyboardEvent } from "react";
-import { ButtonLink } from "@/components/ui/Button";
+import { ChatTrigger } from "@/components/chat/ChatTrigger";
 import { Icon } from "@/components/ui/Icon";
-import type { LinkItem } from "@/types/content";
+import type { ChatPrompt, LinkItem } from "@/types/content";
 
 interface MobileMenuProps {
   links: LinkItem[];
-  cta: LinkItem;
+  cta: ChatPrompt;
   menuLabel: string;
   navLabel: string;
 }
@@ -73,9 +73,7 @@ export function MobileMenu({
             </li>
           ))}
         </ul>
-        <ButtonLink href={cta.href} onClick={close} className="mt-4 w-full">
-          {cta.label}
-        </ButtonLink>
+        <ChatTrigger prompt={cta} onOpen={close} className="mt-4 w-full" />
       </nav>
     </div>
   );

@@ -1,6 +1,6 @@
+import { ChatTrigger } from "@/components/chat/ChatTrigger";
 import { Logo } from "@/components/layout/Logo";
 import { MobileMenu } from "@/components/layout/MobileMenu";
-import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { site } from "@/data/site";
 
@@ -27,9 +27,7 @@ export function Header() {
           </ul>
         </nav>
 
-        <ButtonLink href={cta.href} className="max-lg:hidden">
-          {cta.label}
-        </ButtonLink>
+        <ChatTrigger prompt={cta} className="max-lg:hidden" />
 
         <MobileMenu
           links={navLinks}

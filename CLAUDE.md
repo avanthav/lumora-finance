@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-One-page marketing site plus an AI support chat API for "Lumora Finance", a fictional Sri Lankan finance company. It is a portfolio demo, so code quality and structure matter as much as looks. The chat widget UI does not exist yet; it belongs inside `<ChatWidgetSlot>` in `src/app/layout.tsx`.
+One-page marketing site plus an AI support chat for "Lumora Finance", a fictional Sri Lankan finance company. It is a portfolio demo, so code quality and structure matter as much as looks.
 
 ## Commands
 
@@ -45,8 +45,15 @@ npm run typecheck  # next typegen && tsc --noEmit
 
 - Categories and urgencies are defined once in `schema.ts` as key-to-description maps. The TypeScript types, the JSON schema, the validator and the prompt all derive from them.
 - `src/types/chat.ts` is the contract shared with the client. Client code can import from it, `schema.ts` and `config.ts`. `client.ts` and `prompt.ts` are `server-only`, and `client.ts` is the only place that reads `GEMINI_API_KEY`.
-- History is limited to 6 messages and longer history is rejected, not trimmed, so callers must trim it.
+- History is limited to 6 messages and longer history is rejected, not trimmed. `useChat` sends only the last 6.
 - Gemini 429 and 503 map to the same status, and everything else becomes 500. Raw error details never reach the client, and nothing is logged.
 - The rate limiter is in memory, so counts are per instance and reset on restart.
+
+**Chat widget.** `ChatProvider` wraps the page in `layout.tsx` and owns the open state and `useChat` (messages, draft, fetch, retry), so the conversation survives closing the panel.
+
+- To open the chat from anywhere, render `<ChatTrigger prompt={...}>` with a `ChatPrompt` (`label`, `message`) from `src/data`. It pre-fills the input and does not send. It works inside Server Components.
+- `ChatPanel` is a native `<dialog>`: modal as a full-height sheet on small or short windows, non-modal as the floating panel. `SHEET_QUERY` in that file decides, not Tailwind breakpoints.
+- Every open request remounts `ChatPanel` through its `key`, which is what moves focus. Keep state that must persist out of it.
+- New replies, errors and the typing state are announced by the one `aria-live` element in `ChatLog`. Do not add a second.
 
 **Next config.** `cacheComponents` is enabled, so route segment options such as `export const dynamic` are not supported, and uncached request-time values (including `new Date()`) cannot be used freely in Server Components. Tailwind runs through the `@tailwindcss/turbopack` loader in `next.config.ts`; there is no PostCSS config.

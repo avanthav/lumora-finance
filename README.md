@@ -24,10 +24,12 @@ Open http://localhost:3000.
 ## Structure
 
 - `src/app`: layout, page, metadata, icon and theme tokens (`globals.css`)
-- `src/components/layout`: header, mobile menu, footer and chat widget slot
+- `src/components/layout`: header, mobile menu, footer and the chat widget's fixed position
+- `src/components/chat`: chat widget
 - `src/components/sections`: page sections
 - `src/components/ui`: reusable building blocks
 - `src/data`: all copy and content
+- `src/hooks`: client hooks, including the chat state
 - `src/types`: types for the data files
 - `src/lib`: helpers, and the server-side Gemini code in `src/lib/ai`
 

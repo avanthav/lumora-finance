@@ -7,7 +7,7 @@ export function Footer() {
 
   return (
     <footer className="bg-primary text-primary-foreground">
-      <Container className="py-12 lg:py-16">
+      <Container className="pt-12 pb-28 lg:pt-16">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between">
           <div>
             <Logo name={name} label={labels.home} />

@@ -1,6 +1,6 @@
+import { ChatTrigger } from "@/components/chat/ChatTrigger";
 import { Card } from "@/components/ui/Card";
 import { Icon } from "@/components/ui/Icon";
-import { TextLink } from "@/components/ui/TextLink";
 import type { Service } from "@/types/content";
 
 interface ServiceCardProps {
@@ -8,7 +8,7 @@ interface ServiceCardProps {
 }
 
 export function ServiceCard({ service }: ServiceCardProps) {
-  const { name, description, icon, facts, link } = service;
+  const { name, description, icon, facts, chatPrompt } = service;
 
   return (
     <Card as="li" className="flex flex-col">
@@ -28,9 +28,11 @@ export function ServiceCard({ service }: ServiceCardProps) {
           </div>
         ))}
       </dl>
-      <TextLink href={link.href} className="mt-auto self-start">
-        {link.label}
-      </TextLink>
+      <ChatTrigger
+        prompt={chatPrompt}
+        variant="text"
+        className="mt-auto self-start"
+      />
     </Card>
   );
 }

@@ -3,6 +3,12 @@ export interface LinkItem {
   href: string;
 }
 
+/** A button that opens the chat with a message ready to send. */
+export interface ChatPrompt {
+  label: string;
+  message: string;
+}
+
 export interface SectionCopy {
   title: string;
   description: string;
@@ -20,7 +26,7 @@ export interface SiteConfig {
   description: string;
   locale: string;
   navLinks: LinkItem[];
-  cta: LinkItem;
+  cta: ChatPrompt;
   hotline: string;
   openingHours: string;
   contactDetails: ContactDetail[];
@@ -41,7 +47,7 @@ export interface SiteConfig {
 export interface HeroContent {
   title: string;
   description: string;
-  primaryCta: LinkItem;
+  primaryCta: ChatPrompt;
   secondaryCta: LinkItem;
 }
 
@@ -51,7 +57,7 @@ export type ServiceIconName =
   | "fixed-deposit"
   | "gold-loan";
 
-export type IconName = ServiceIconName | "menu" | "close";
+export type IconName = ServiceIconName | "menu" | "close" | "send";
 
 export interface ServiceFact {
   label: string;
@@ -64,7 +70,7 @@ export interface Service {
   description: string;
   icon: ServiceIconName;
   facts: ServiceFact[];
-  link: LinkItem;
+  chatPrompt: ChatPrompt;
 }
 
 export interface Feature {

@@ -1,3 +1,4 @@
+import { ChatTrigger } from "@/components/chat/ChatTrigger";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Moonstone } from "@/components/ui/Moonstone";
@@ -23,9 +24,7 @@ export function Hero() {
           </h1>
           <p className="mt-6 max-w-lg text-xl text-pretty">{description}</p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <ButtonLink href={primaryCta.href} variant="inverse">
-              {primaryCta.label}
-            </ButtonLink>
+            <ChatTrigger prompt={primaryCta} variant="inverse" />
             <ButtonLink href={secondaryCta.href} variant="inverse-outline">
               {secondaryCta.label}
             </ButtonLink>
