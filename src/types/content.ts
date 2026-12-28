@@ -21,6 +21,8 @@ export interface SiteConfig {
   locale: string;
   navLinks: LinkItem[];
   cta: LinkItem;
+  hotline: string;
+  openingHours: string;
   contactDetails: ContactDetail[];
   footer: {
     copyright: string;

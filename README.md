@@ -29,10 +29,16 @@ Open http://localhost:3000.
 - `src/components/ui`: reusable building blocks
 - `src/data`: all copy and content
 - `src/types`: types for the data files
-- `src/lib`: helpers
+- `src/lib`: helpers, and the server-side Gemini code in `src/lib/ai`
 
 ## Conventions
 
 - Edit copy in `src/data`, not in components.
 - Use only the colour, font, radius and shadow tokens in `src/app/globals.css`. Tailwind's default colours, radii and shadows are switched off.
 - Components are Server Components unless they need interactivity.
+
+## Chat API
+
+Copy `.env.example` to `.env.local` and set `GEMINI_API_KEY`. `GEMINI_MODEL` is optional.
+
+`POST /api/chat` takes `{ message, history? }` and returns a `ChatResponse` (see `src/types/chat.ts`). The limits are in `src/lib/ai/config.ts`. The key is only read in `src/lib/ai/client.ts`, which cannot be imported by client components.
